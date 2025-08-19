@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Record System</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>Student Record System</h1>
+
+    <!-- Form to Add Student -->
+    <div class="form-section">
+      <form method="POST" action="{% url 'form' %}">
+        {% csrf_token %} 
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="roll_no" placeholder="Roll Number" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <input type="number" name="marks" placeholder="Marks" required>
+        <button type="submit">Add Student</button>
+      </form>
+    </div>
+
+    <!-- Search -->
+    <div class="search-section">
+      <form method="GET" action="{% url 'search' %}"> 
+        <input type="text" name="roll" placeholder="Search by Roll No">
+        <button type="submit">Search</button>
+      </form>
+      <button type="button" onclick="window.location.href='{% url 'home' %}'">Show All</button>
+    </div>
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr> 
+          <th>Name</th>
+          <th>Roll No</th>
+          <th>Subject</th>
+          <th>Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if student %}
+          {% for i in student %}
+          <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.roll_no}}</td>
+            <td>{{i.subject}}</td>
+            <td>{{i.marks}}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4">No students found.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
